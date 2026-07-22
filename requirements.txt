@@ -1,0 +1,19 @@
+# NOTE: official `pyrogram` (2.0.106) is no longer maintained and is missing
+# error classes (e.g. GroupcallForbidden) that py-tgcalls 2.x requires.
+# kurigram is an actively maintained drop-in fork — it installs and imports
+# as `pyrogram`, so no code changes are needed anywhere else in the project.
+kurigram==2.2.24
+py-tgcalls==2.3.3
+motor==3.7.1
+aiohttp==3.9.5
+tgcrypto==1.2.5
+python-dotenv==1.0.1
+yt-dlp==2024.8.6
+Pillow==10.4.0
+mutagen==1.47.0
+apscheduler==3.10.4
+aiofiles==24.1.0
+requests==2.32.3
+psutil==6.0.0
+uvloop==0.19.0 ; sys_platform != "win32"
+orjson==3.10.7

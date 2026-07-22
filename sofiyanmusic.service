@@ -1,0 +1,16 @@
+[Unit]
+Description=Sofiyan Music - Telegram Voice Chat Music Bot
+After=network.target mongod.service
+
+[Service]
+Type=simple
+User=%i
+WorkingDirectory=/opt/SofiyanMusic
+ExecStart=/opt/SofiyanMusic/venv/bin/python3 bot.py
+Restart=on-failure
+RestartSec=5
+StandardOutput=append:/opt/SofiyanMusic/logs/systemd.log
+StandardError=append:/opt/SofiyanMusic/logs/systemd.log
+
+[Install]
+WantedBy=multi-user.target

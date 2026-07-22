@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  mongo:
+    image: mongo:7
+    container_name: sofiyan_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+
+  sofiyan_music:
+    build: .
+    container_name: sofiyan_music
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    env_file:
+      - .env
+    environment:
+      # Overrides MONGO_DB_URI from .env to point at the mongo service above.
+      # Remove this line if you're using an external MongoDB (e.g. Atlas).
+      MONGO_DB_URI: "mongodb://mongo:27017"
+    volumes:
+      - ./cache:/app/cache
+      - ./downloads:/app/downloads
+      - ./logs:/app/logs
+
+volumes:
+  mongo_data:
